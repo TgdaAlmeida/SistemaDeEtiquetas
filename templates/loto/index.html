@@ -1,0 +1,149 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block window_title %}SmartLoto — Início{% endblock %}</title>
+  <!-- Ícones -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- CSS separado -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+
+<body>
+  <div class="window">
+    <!-- Barra de Título -->
+    <div class="titlebar">
+      <div class="title">{% block title_left %}SmartLoto — Mapeamento e Acompanhamento de Produção{% endblock %}</div>
+
+    </div>
+
+    <!-- Menubar (com clique) -->
+    <nav class="menubar" id="menubar">
+      {% block menubar %}
+      <div class="menu-item">
+        <button class="menu-button" type="button"><i class="fa fa-database"></i> Cadastro Básico</button>
+        <div class="dropdown">
+          <a href="{% url 'cadastro:layouts' %}"><i class="fa fa-layer-group"></i> Cadastro de Layouts</a>
+          <a href="{% url 'cadastro:campos_layouts' %}"><i class="fa fa-table-cells"></i> Cadastro de Campos de Layouts</a>
+        </div>
+      </div>
+      <div class="menu-item">
+        <button class="menu-button" type="button"><i class="fa fa-print"></i> Impressões</button>
+        <div class="dropdown">
+          <a href="{% url 'impressoes:impressao' %}"><i class="fa fa-tag"></i> Impressão de Etiqueta</a>
+          <a href="{% url 'impressoes:reimpressao' %}"><i class="fa fa-tags"></i> Reimpressão de Etiquetas</a>
+        </div>
+      </div>
+      <div class="menu-item">
+        <a class="menu-button" href="{% url 'relatorios:relatorios' %}"><i class="fa fa-chart-bar"></i> Relatório</a>
+      </div>
+      <div class="menu-item">
+        <button class="menu-button" type="button"><i class="fa fa-gear"></i> Sistema</button>
+        <div class="dropdown">
+          <a href="{% url 'sistema:usuarios' %}"><i class="fa fa-users"></i> Controle de Usuários e Grupos</a>
+          <a href="{% url 'sistema:configuracoes' %}"><i class="fa fa-sliders"></i> Configurações</a>
+        </div>
+      </div>
+      <div class="menu-item">
+        <button class="menu-button" type="button"><i class="fa fa-door-open"></i> Sair</button>
+        <div class="dropdown">
+          <a href="{% url 'contas:logout' %}" data-action="logout"><i class="fa fa-right-from-bracket"></i> Sair do Sistema</a>
+        </div>
+      </div>
+      {% endblock %}
+    </nav>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      {% block toolbar %}
+      <button class="tool-btn" type="button" disabled><i class="fa fa-file-circle-plus"></i> Novo</button>
+      <button class="tool-btn" type="button" disabled><i class="fa fa-folder-open"></i> Abrir</button>
+      <button class="tool-btn" type="button" disabled><i class="fa fa-floppy-disk"></i> Salvar</button>
+      <button class="tool-btn" type="button" disabled><i class="fa fa-rotate"></i> Atualizar</button>
+      {% endblock %}
+    </div>
+
+    <!-- Conteúdo principal -->
+    <main class="workspace">
+      <div class="workspace-inner">
+        {% block content %}
+        <section class="welcome">
+          <div class="card">
+            <h3>Bem-vindo(a), {{ request.user.get_username|default:"Usuário" }}!</h3>
+            <p class="muted">Selecione uma opção no menu superior para começar.</p>
+          </div>
+          <div class="cards three">
+            <div class="card">
+              <h4><i class="fa fa-bolt"></i> Atalhos</h4>
+              <p class="muted">Acesso rápido às principais funções.</p>
+            </div>
+            <div class="card">
+              <h4><i class="fa fa-circle-info"></i> Status</h4>
+              <p class="muted">Sem pendências no momento.</p>
+            </div>
+            <div class="card">
+              <h4><i class="fa fa-book"></i> Ajuda</h4>
+              <p class="muted">Consulte o manual interno do sistema.</p>
+            </div>
+          </div>
+        </section>
+        {% endblock %}
+      </div>
+    </main>
+
+    <!-- Barra de status -->
+    <footer class="statusbar">
+      <div class="status-chip">{% block status_left %}CONSULTA{% endblock %}</div>
+      <div class="status-center">
+        <div class="status-chip truncate">{% block status_center %}MENSAGEM{% endblock %}</div>
+        <div class="status-chip truncate">{% block status_center_2 %}VERSÃO 1.0{% endblock %}</div>
+        <div class="status-chip truncate">{% block status_center_3 %}{{ request.user.get_username|default:"Usuário" }} logado{% endblock %}</div>
+      </div>
+      <div class="status-chip" style="text-align:right">{% block status_right %}<span id="clock">{{ now|date:"d/m/Y H:i" }}</span>{% endblock %}</div>
+    </footer>
+  </div>
+
+  {% block extra_js %}
+  <script>
+    // Menus por clique (abre/fecha e fecha ao clicar fora)
+    document.addEventListener('click', (e)=>{
+      const item = e.target.closest('.menu-item');
+      const isButton = e.target.classList.contains('menu-button');
+      document.querySelectorAll('.menu-item.open').forEach(mi=>{ if(mi!==item) mi.classList.remove('open'); });
+      if(item && isButton){ item.classList.toggle('open'); }
+    });
+    document.addEventListener('click', (e)=>{
+      if(!e.target.closest('.menubar')){ document.querySelectorAll('.menu-item.open').forEach(mi=>mi.classList.remove('open')); }
+    });
+
+    // Confirmação ao sair
+    document.addEventListener('click', function(e){
+      const link = e.target.closest('a[data-action="logout"]');
+      if(link){
+        const ok = confirm('Deseja realmente sair do sistema?');
+        if(!ok){ e.preventDefault(); }
+      }
+    });
+
+    // Relógio na statusbar (atualiza a cada 30s)
+    function pad(n){ return n.toString().padStart(2,'0'); }
+    function tick(){
+      const el = document.getElementById('clock');
+      if(!el) return;
+      const d = new Date();
+      const dd = pad(d.getDate());
+      const mm = pad(d.getMonth()+1);
+      const yyyy = d.getFullYear();
+      const hh = pad(d.getHours());
+      const min = pad(d.getMinutes());
+      el.textContent = `${dd}/${mm}/${yyyy} ${hh}:${min}`;
+    }
+    tick();
+    setInterval(tick, 30000);
+  </script>
+  {% endblock %}
+</body>
+</html>
