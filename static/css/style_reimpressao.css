@@ -1,0 +1,80 @@
+/* ===== Reimpressão de Etiquetas (autônomo) ===== */
+:root{
+  --bg:#f5f7fb; --card:#fff; --border:#dfe6f2;
+  --text:#1f2d3d; --muted:#6b7a90;
+  --primary:#3a7bd5; --primary-dark:#2c5fa6;
+  --danger:#e63946; --secondary:#64748b;
+  --rad:10px; --pad:12px; --gap:16px;
+  --shadow:0 6px 18px rgba(0,0,0,.06);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Container principal */
+.reimpressao-container{ padding:20px; }
+
+/* Cabeçalho */
+.header{
+  display:flex; justify-content:space-between; align-items:center;
+  margin-bottom:20px;
+}
+.header h2{ margin:0; font-size:20px; color:var(--primary) }
+.btn-voltar{
+  padding:6px 12px; background:var(--primary); color:#fff;
+  border-radius:6px; text-decoration:none; font-weight:500; font-size:14px;
+}
+.btn-voltar:hover{ background:var(--primary-dark) }
+
+/* Filtros */
+.filtros{
+  display:grid;
+  grid-template-columns: repeat(6, max-content) 1fr max-content max-content;
+  gap:10px 12px; align-items:center;
+  background:var(--card); border:1px solid var(--border);
+  border-radius:var(--rad); padding:14px; box-shadow:var(--shadow);
+  margin-bottom:16px;
+}
+.filtros label{ font-size:14px }
+.filtros input, .filtros select{
+  padding:6px 10px; border:1px solid var(--border); border-radius:8px; background:#fff;
+}
+.botoes-filtro{ display:flex; gap:8px; justify-self:end; }
+.btn-primario{
+  background:var(--primary); color:#fff; border:0; border-radius:8px;
+  padding:8px 14px; cursor:pointer; font-weight:600;
+}
+.btn-primario:hover{ background:var(--primary-dark) }
+.btn-secundario{
+  background:var(--secondary); color:#fff; border:0; border-radius:8px;
+  padding:8px 14px; cursor:pointer; font-weight:600;
+}
+
+/* Registros */
+.registros h3{ margin:10px 0 }
+.registros table{
+  width:100%; border-collapse:collapse; background:var(--card);
+  border:1px solid var(--border); border-radius:10px; overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.registros th, .registros td{
+  border-bottom:1px solid var(--border);
+  padding:8px 10px; font-size:14px; text-align:center;
+}
+.registros thead th{
+  background:#eef3fb; font-weight:600;
+}
+.registros tbody tr:hover{ background:#f9fbff }
+
+/* Responsivo básico */
+@media (max-width: 1100px){
+  .filtros{
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: minmax(0,auto);
+  }
+  .botoes-filtro{ grid-column: 1 / -1; justify-content:flex-start; }
+}

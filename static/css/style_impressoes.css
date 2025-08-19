@@ -1,0 +1,157 @@
+/* ======== Tema mínimo para a página de Impressões ======== */
+:root{
+  --bg:#f5f7fb;
+  --card:#fff;
+  --border:#dfe6f2;
+  --text:#1f2d3d;
+  --muted:#6b7a90;
+  --primary:#3a7bd5;
+  --primary-dark:#2c5fa6;
+
+  --rad:10px;
+  --pad:12px;
+  --gap:16px;
+  --shadow:0 6px 18px rgba(0,0,0,.06);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ======== GRID PRINCIPAL (3 colunas) ======== */
+.imp-grid{
+  display:grid;
+  grid-template-columns: 320px minmax(520px,1fr) 320px; /* esq / centro / dir */
+  gap:20px;
+  padding:20px;
+}
+
+/* ======== CARDS ======== */
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--rad);
+  padding:var(--pad);
+  box-shadow:var(--shadow);
+}
+.card h2,.card h3{margin:0 0 10px 0}
+.lbl{display:block; font-size:13px; color:var(--muted); margin:6px 0 4px}
+
+/* ======== COLUNA ESQUERDA ======== */
+.user-row{display:flex; align-items:center; gap:10px}
+.avatar{width:42px; height:42px; border-radius:8px; border:1px solid var(--border)}
+.kv div{margin:2px 0}
+
+.pdf-card input[disabled]{background:#f2f4f8; color:#9aa7b2; border:1px dashed var(--border)}
+.pdf-box{
+  height:180px; margin-top:8px;
+  border:1px dashed var(--border); border-radius:8px;
+  background:#fafbff;
+}
+
+/* ======== COLUNA CENTRAL ======== */
+.page-title{margin:0 0 8px 0}
+.form-grid{
+  display:grid;
+  grid-template-columns: 180px 1fr;
+  gap:12px 14px;
+  margin-bottom:16px;
+}
+.form-grid label{align-self:center; font-size:14px}
+.form-grid input, .form-grid select{
+  width:100%; padding:8px 10px;
+  border:1px solid var(--border); border-radius:8px; background:#fff;
+}
+
+.print-block .row{
+  display:grid;
+  grid-template-columns: 1fr 220px 140px; /* label/select/botão */
+  gap:10px; align-items:center;
+}
+.print-block select{
+  width:100%; padding:8px 10px; border:1px solid var(--border); border-radius:8px;
+}
+.print-block button{
+  padding:10px 14px; border:0; border-radius:8px; cursor:pointer;
+  background:var(--primary); color:#fff; font-weight:600;
+}
+.print-block button:hover{background:var(--primary-dark)}
+
+/* ======== COLUNA DIREITA: CADEADOS ======== */
+.cadeados-list{display:flex; flex-direction:column; gap:8px; max-height:520px; overflow:auto}
+.cadeado-item{display:grid; grid-template-columns: 100px 1fr; gap:8px; align-items:center}
+.cadeado-item input{
+  padding:8px 10px; border:1px solid var(--border); border-radius:8px; width:100%;
+}
+
+/* ======== Responsivo básico ======== */
+@media (max-width: 1100px){
+  .imp-grid{grid-template-columns: 1fr; }
+  .print-block .row{grid-template-columns: 1fr; }
+  .cadeado-item{grid-template-columns: 1fr}
+}
+
+.avatar-svg{
+  width:42px; height:42px;
+  display:grid; place-items:center;
+  border:1px solid var(--border);
+  border-radius:8px;
+  color:#7b8a9a;           /* cor do ícone */
+  background:#f5f7fb;
+}
+.avatar-ico{ width:26px; height:26px }
+
+/* Combo com caret (digitação livre + botão de cascata) */
+.combo{
+  position: relative;
+}
+.combo input{
+  padding-right: 34px; /* espaço pro botão da setinha */
+}
+.combo-caret{
+  position:absolute; top:50%; right:6px; transform:translateY(-50%);
+  width:24px; height:24px;
+  border:1px solid var(--border);
+  border-radius:6px;
+  background:#fff;
+  cursor:pointer;
+}
+.combo-caret::after{
+  content:"";
+  display:block;
+  width:0; height:0;
+  margin: auto;
+  border-left:5px solid transparent;
+  border-right:5px solid transparent;
+  border-top:6px solid var(--muted); /* a setinha */
+  transform: translateY(2px);
+}
+.combo-caret:hover{ border-color:#c1c9d6 }
+
+.header-impressoes {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px 20px;
+  background: var(--color-surface, #f8f9fa);
+  border-bottom: 1px solid var(--color-border, #ddd);
+}
+
+.btn-voltar {
+  padding: 6px 14px;
+  background: #357edd;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.btn-voltar:hover {
+  background: #285bb5;
+}

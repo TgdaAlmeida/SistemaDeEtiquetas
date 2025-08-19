@@ -1,11 +1,154 @@
+{% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Impressao</title>
+  <meta charset="UTF-8" />
+  <title>Impressão de Etiquetas</title>
+  <link rel="stylesheet" href="{% static 'css/style_impressoes.css' %}">
 </head>
 <body>
-    <h1>Impressão</h1>
+
+    <div class="header-impressoes">
+        <a href="{% url 'loto:index' %}" class="btn-voltar">Voltar</a>
+    </div>
+
+  <div class="imp-grid">
+
+    <!-- COLUNA ESQUERDA -->
+    <aside class="col-left">
+      <!-- Usuário -->
+      <section class="card user-card">
+        <h3>Usuário</h3>
+        <div class="user-row">
+            <div class="avatar avatar-svg" aria-hidden="true">
+                <svg viewBox="0 0 24 24" class="avatar-ico">
+                <path d="M12 12c2.761 0 5-2.686 5-6s-2.239-6-5-6-5 2.686-5 6 2.239 6 5 6Zm0 2c-4.418 0-8 2.91-8 6.5V22h16v-1.5C20 16.91 16.418 14 12 14Z" fill="currentColor"/>
+                </svg>
+            </div>
+          <div class="kv">
+            <div><strong>Usuário:</strong> {{ request.user.get_username|default:"Superv. do Sist." }}</div>
+            <div><strong>Tempo de Sessão:</strong> 4 minutos</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Arquivo PDF (desabilitado) -->
+      <section class="card pdf-card" aria-disabled="true">
+        <h3>Arquivo PDF</h3>
+        <label class="lbl">Arquivo:</label>
+        <input type="text" disabled>
+        <label class="lbl">Nº Permissão:</label>
+        <input type="text" disabled>
+        <div class="pdf-box" title="Geração de PDF desabilitada"></div>
+      </section>
+    </aside>
+
+    <!-- COLUNA CENTRAL -->
+    <main class="col-center">
+      <h2 class="page-title">Impressão de Etiquetas</h2>
+
+      <form id="frm-imp" class="form-grid" autocomplete="off">
+        <label>Digite MAT.:</label>
+        <div class="combo">
+        <input type="text" name="matricula" placeholder="Matrícula">
+        <button type="button" class="combo-caret" aria-label="Abrir lista de matrículas" data-field="matricula"></button>
+        </div>
+
+        <label>Digite NOME:</label>
+        <div class="combo">
+        <input type="text" name="nome" placeholder="Nome">
+        <button type="button" class="combo-caret" aria-label="Abrir lista de nomes" data-field="nome"></button>
+        </div>
+
+        <label>Digite ÁREA:</label>
+        <input type="text" name="area" placeholder="Área">
+
+        <label>Digite DATA:</label>
+        <input type="date" name="data">
+
+        <label>Digite HORA:</label>
+        <input type="time" name="hora">
+
+        <label>Digite CAIXA Nº:</label>
+        <input type="text" name="caixa" placeholder="Ex.: 12">
+
+        <label>Digite EQUIP / SISTEMA:</label>
+        <input type="text" name="equip" placeholder="Ex.: Painel Elétrico 01">
+
+        <label>Digite MOTIVO DO BLOQUEIO:</label>
+        <input type="text" name="motivo" placeholder="Motivo">
+
+        <label>Quantidade de cadeados:</label>
+        <input type="number" id="qtdCadeados" min="0" step="1" placeholder="0">
+      </form>
+
+      <!-- BLOCO DE IMPRESSÃO (meio/parte de baixo da coluna central) -->
+      <section class="card print-block">
+        <h3>Impressão</h3>
+        <div class="row">
+          <label>Impressora Padrão</label>
+          <select>
+            <option>ZDesigner S4M-203dpi ZPL</option>
+          </select>
+          <button type="button" id="btnPrint">Imprimir</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- COLUNA DIREITA: CADEADOS -->
+    <aside class="col-right">
+      <section class="card cadeados-card">
+        <h3>Cadeados</h3>
+        <div id="cadeados-inputs" class="cadeados-list">
+          <!-- inputs gerados dinamicamente -->
+        </div>
+      </section>
+    </aside>
+
+  </div>
+
+  <script>
+    // Geração dinâmica dos campos de cadeados (até 6 caracteres cada)
+    const qtdCadeados = document.getElementById('qtdCadeados');
+    const cadeadosBox = document.getElementById('cadeados-inputs');
+
+    function renderCadeados(qtd) {
+      cadeadosBox.innerHTML = '';
+      const n = Math.max(0, parseInt(qtd || 0, 10));
+      for (let i = 1; i <= n; i++) {
+        const wrap = document.createElement('div');
+        wrap.className = 'cadeado-item';
+
+        const lbl = document.createElement('label');
+        lbl.textContent = 'Cadeado ' + i;
+
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.maxLength = 6;
+        inp.placeholder = 'XXXXXX';
+
+        wrap.appendChild(lbl);
+        wrap.appendChild(inp);
+        cadeadosBox.appendChild(wrap);
+      }
+    }
+
+    qtdCadeados.addEventListener('input', (e) => renderCadeados(e.target.value));
+  </script>
+
+  <script>
+  // Clique no caret: placeholder para futura lista/consulta
+  document.querySelectorAll('.combo-caret').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const field = btn.dataset.field; // "matricula" ou "nome"
+      alert('Abrir seleção de ' + field + ' (a implementar)');
+      // Futuro: abrir modal / dropdown com resultados do DB e preencher o input correspondente.
+    });
+  });
+</script>
+
+<script src="{% static 'js/impressoes.js' %}"></script>
+
 </body>
 </html>
+

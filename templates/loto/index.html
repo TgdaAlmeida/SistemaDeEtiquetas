@@ -16,8 +16,10 @@
   <div class="window">
     <!-- Barra de Título -->
     <div class="titlebar">
-      <div class="title">{% block title_left %}SmartLoto — Mapeamento e Acompanhamento de Produção{% endblock %}</div>
-
+      <div class="title-left">
+        <img src="{% static 'image/logo_smart.png' %}" alt="Logo SmartLoto" class="logo">
+        <span>SmartLoto — Mapeamento e Acompanhamento de Produção</span>
+      </div>
     </div>
 
     <!-- Menubar (com clique) -->
@@ -76,14 +78,6 @@
             <p class="muted">Selecione uma opção no menu superior para começar.</p>
           </div>
           <div class="cards three">
-            <div class="card">
-              <h4><i class="fa fa-bolt"></i> Atalhos</h4>
-              <p class="muted">Acesso rápido às principais funções.</p>
-            </div>
-            <div class="card">
-              <h4><i class="fa fa-circle-info"></i> Status</h4>
-              <p class="muted">Sem pendências no momento.</p>
-            </div>
             <div class="card">
               <h4><i class="fa fa-book"></i> Ajuda</h4>
               <p class="muted">Consulte o manual interno do sistema.</p>

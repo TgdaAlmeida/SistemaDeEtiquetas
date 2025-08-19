@@ -1,99 +1,149 @@
-:root {
---color-primary: #357edd;
---color-primary-hover: #285bb5;
---color-bg: #f5f7fb;
---color-surface: #ffffff;
---color-border: #dfe6f2;
---color-text: #111111;
---color-text-muted: #666666;
---color-disabled-bg: #e5e7eb;
---color-disabled-text: #9ca3af;
+:root{
+  --titlebar-bg:#d8e6f8;
+  --menubar-bg:#f5f7fb;
+  --toolbar-bg:#eef3fb;
+  --status-bg:#f4f6fa;
 
-
---spacing-xs: 4px;
---spacing-sm: 8px;
---spacing-md: 16px;
---spacing-lg: 24px;
-
-
---radius-sm: 6px;
---radius-md: 8px;
---radius-lg: 12px;
-
-
---shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.08);
---shadow-md: 0 6px 20px rgba(0, 0, 0, 0.12);
+  --border:#c9d1e1;
+  --text:#1c2b3a;
+  --muted:#6c7a89;
+  --active:#3a7bd5;   /* azul sutil */
+  --chip:#fff;
 }
 
-
-/* =============================
-Layout Base
-============================= */
-body {
-font-family: Segoe UI, Arial, sans-serif;
-margin: 0;
-background: var(--color-bg);
-color: var(--color-text);
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  color:var(--text);
+  background:#fff;
 }
 
-
-.window {
-display: flex;
-flex-direction: column;
-height: 100vh;
-border: 1px solid var(--color-border);
-background: var(--color-surface);
+/* Janela */
+.window{
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+  border:1px solid var(--border);
 }
 
-
-/* =============================
-Titlebar
-============================= */
-.titlebar {
-background: var(--color-primary);
-color: #fff;
-font-weight: 600;
-padding: var(--spacing-sm) var(--spacing-md);
-box-shadow: var(--shadow-sm);
+/* Barra de título */
+.titlebar{
+  height:36px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 10px ;
+  background:var(--active);
+  color:#fff;
+  border-bottom:1px solid var(--border);
+  font-weight:600;
 }
 
-
-/* =============================
-Menubar
-============================= */
-.menubar {
-display: flex;
-align-items: center;
-gap: var(--spacing-lg);
-padding: var(--spacing-sm) var(--spacing-md);
-background: #e9f0fb;
-border-bottom: 1px solid var(--color-border);
+.titlebar-left {
+  display: flex;
+  align-items: center;   /* centraliza verticalmente */
+  gap: 10px;              /* espaço entre logo e texto */
 }
 
-
-.menu-button {
-display: flex;
-align-items: center;
-gap: var(--spacing-xs);
-text-decoration: none;
-font-size: 14px;
-color: var(--color-text);
-font-weight: 500;
-transition: color 0.2s ease;
+.titlebar-left img {
+  height: 20px;   /* ajusta a altura para combinar com a barra */
+  width: auto;
 }
 
+/* Menubar */
+.menubar{
+  display:flex; gap:18px;
+  padding:6px 10px;
+  background:var(--menubar-bg);
+  border-bottom:1px solid var(--border);
+}
+.menu-item{position:relative; font-size:14px; user-select:none}
+.menu-button{
+  cursor:pointer; background:none; border:0; padding:4px 6px;
+  font:inherit; color:inherit; display:inline-flex; align-items:center; gap:8px
+}
+.menu-item .dropdown{
+  display:none; position:absolute; top:28px; left:0; z-index:10;
+  background:#fff; border:1px solid var(--border); min-width:260px;
+  border-radius:10px; box-shadow:0 8px 18px rgba(0,0,0,.06)
+}
+.menu-item.open>.dropdown{display:block}
+.dropdown a{
+  display:flex; align-items:center; gap:10px;
+  padding:8px 12px; text-decoration:none; color:var(--text); font-size:14px
+}
+.dropdown a:hover{background:#f1f4fb}
 
-.menu-button:link,
-.menu-button:visited {
-color: var(--color-text);
+/* Normalização dos links/ícones da menubar (evita roxo do :visited) */
+.menubar a.menu-button,
+.menubar a.menu-button:link,
+.menubar a.menu-button:visited{color:var(--text)!important;text-decoration:none!important}
+.menubar a.menu-button:hover,
+.menubar a.menu-button:focus{color:var(--active)!important}
+.menubar a.menu-button i{color:inherit!important}
+.menubar .dropdown a,
+.menubar .dropdown a:link,
+.menubar .dropdown a:visited{color:var(--text)!important;text-decoration:none}
+.menubar .dropdown a:hover,
+.menubar .dropdown a:focus{color:var(--active)!important}
+
+/* Toolbar */
+.toolbar{
+  display:flex; align-items:center; gap:8px;
+  padding:8px 10px;
+  background:var(--toolbar-bg);
+  border-bottom:1px solid var(--border)
+}
+.tool-btn{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:8px 12px; font-size:13px;
+  background:#fff; border:1px solid var(--border);
+  border-radius:8px; cursor:pointer
+}
+.tool-btn:hover{border-color:#aeb8cc}
+.tool-btn i{color:var(--active)}
+.tool-btn:disabled{opacity:.6; cursor:not-allowed}
+
+/* Workspace */
+.workspace{flex:1; position:relative; background:#fff}
+.workspace-inner{
+  position:absolute; inset:10px;
+  border:1px dashed #e1e6f2; padding:16px; background:#fff
 }
 
+/* Conteúdo + AÇÃO RÁPIDA */
+.welcome{display:grid; gap:12px}
+.cards.three{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px}
+.card{border:1px solid var(--border); border-radius:12px; background:#fff; padding:14px; box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.card h3,.card h4{margin:0 0 8px 0}
+.muted{color:var(--muted)}
 
-.menu-button:hover,
-.menu-button:focus {
-color: var(--color-primary);
+/* GUIA de Ação Rápida (mantida) */
+.quick-actions{display:flex; flex-wrap:wrap; gap:8px}
+.qa{
+  display:inline-flex; align-items:center; gap:8px;
+  border:1px solid var(--border); padding:8px 12px;
+  border-radius:10px; background:#fff; font-size:13px;
+  text-decoration:none; color:inherit
 }
+.qa:hover{border-color:#aeb8cc}
 
+/* Statusbar */
+.statusbar{
+  display:grid; grid-template-columns:220px 1fr 240px; gap:8px; align-items:center;
+  padding:6px 8px; background:var(--status-bg); border-top:1px solid var(--border);
+  font-size:12px
+}
+.status-chip{
+  border:1px solid var(--border); padding:4px 8px; border-radius:8px;
+  background:#fff; color:var(--muted)
+}
+.status-center{display:flex; gap:8px; overflow:auto}
+.truncate{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 
-/* =============================
+@media (max-width:900px){
+  .cards.three{grid-template-columns:1fr}
+  .statusbar{grid-template-columns:1fr}
 }

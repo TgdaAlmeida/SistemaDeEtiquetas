@@ -1,11 +1,105 @@
+{% load static %}
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reimpressão</title>
+  <meta charset="UTF-8">
+  <title>Reimpressão de Etiquetas</title>
+  <link rel="stylesheet" href="{% static 'css/style_reimpressao.css' %}">
 </head>
 <body>
-    <h1>Reimpressão</h1>
+  <div class="reimpressao-container">
+
+    <!-- Cabeçalho -->
+    <div class="header">
+      <h2>Reimpressão de Etiquetas</h2>
+      <a href="{% url 'loto:index' %}" class="btn-voltar">Voltar</a>
+    </div>
+
+    <!-- Filtros -->
+    <div class="filtros">
+    <div class="field w-220">
+        <label for="usuario">Usuário</label>
+        <select id="usuario" name="usuario">
+        <option value="todos">TODOS</option>
+        </select>
+    </div>
+
+    <div class="field w-160">
+        <label for="data_inicio">De</label>
+        <input type="date" id="data_inicio" name="data_inicio" placeholder="dd/mm/aaaa">
+    </div>
+
+    <div class="field w-160">
+        <label for="data_fim">Até</label>
+        <input type="date" id="data_fim" name="data_fim" placeholder="dd/mm/aaaa">
+    </div>
+
+    <div class="field w-110">
+        <label for="hora_inicio">Hora inicial</label>
+        <input type="time" id="hora_inicio" name="hora_inicio">
+    </div>
+
+    <div class="field w-110">
+        <label for="hora_fim">Hora final</label>
+        <input type="time" id="hora_fim" name="hora_fim">
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="botoes-filtro">
+        <button class="btn-primario">Localizar</button>
+        <button class="btn-secundario">Reimprimir</button>
+    </div>
+    </div>
+
+    <!-- Registros -->
+    <div class="registros">
+      <h3>Registros</h3>
+      <table>
+        <thead>
+          <tr>
+            <th></th>
+            <th>ID</th>
+            <th>Usuário</th>
+            <th>Data Impressão</th>
+            <th>Quantidade</th>
+            <th>Nome</th>
+            <th>Matrícula</th>
+            <th>Área</th>
+            <th>Data</th>
+            <th>Hora</th>
+            <th>Caixa Nº</th>
+            <th>Cadeado Nº</th>
+            <th>Equip / Sistema</th>
+            <th>Motivo Bloqueio</th>
+            <th>Nº Permissão</th>
+            <th>Arquivo PDF</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><input type="checkbox"></td>
+            <td>001</td>
+            <td>Admin</td>
+            <td>19/08/2025</td>
+            <td>2</td>
+            <td>João</td>
+            <td>123</td>
+            <td>Manutenção</td>
+            <td>19/08/2025</td>
+            <td>15:52</td>
+            <td>01</td>
+            <td>345</td>
+            <td>Sistema X</td>
+            <td>Preventiva</td>
+            <td>9999</td>
+            <td>arquivo.pdf</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
 </body>
 </html>
