@@ -16,6 +16,7 @@ from pathlib import Path
 LOGIN_URL = "contas:login"
 LOGIN_REDIRECT_URL = "loto:index"
 LOGOUT_REDIRECT_URL = "contas:login"
+AUTH_USER_MODEL = "contas.Usuario"
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -113,9 +114,9 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
-LANGUAGE_CODE = 'pt-BR'
+LANGUAGE_CODE = 'pt-br'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'America/Sao_Paulo'
 
 USE_I18N = True
 

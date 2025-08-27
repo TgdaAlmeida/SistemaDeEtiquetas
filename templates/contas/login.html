@@ -12,28 +12,37 @@
     .field{margin-bottom:12px}
     label{display:block; font-size:14px; margin-bottom:6px}
     input{width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px}
+    .error{color:#b00020; font-size:13px; margin:6px 0}
     button{width:100%; padding:10px 14px; border:0; border-radius:8px; cursor:pointer}
     .primary{background:#2b65d9; color:#fff; font-weight:600}
-    .msg{color:#b00020; font-size:13px; margin:6px 0}
   </style>
 </head>
 <body>
-  <form class="card" method="post" action="">
+  <form class="card" method="post"
+        action="{% url 'contas:login' %}{% if request.GET.next %}?next={{ request.GET.next|urlencode }}{% endif %}">
     {% csrf_token %}
     <h1>Entrar no SmartLoto</h1>
 
+    {# erros gerais (ex.: credencial inválida) #}
     {% if form.non_field_errors %}
-      <div class="msg">{{ form.non_field_errors }}</div>
+      <div class="error">{{ form.non_field_errors }}</div>
     {% endif %}
 
     <div class="field">
       <label for="id_username">Usuário</label>
       {{ form.username }}
+      {% if form.username.errors %}
+        <div class="error">{{ form.username.errors }}</div>
+      {% endif %}
       <script>document.getElementById('id_username')?.focus();</script>
     </div>
+
     <div class="field">
       <label for="id_password">Senha</label>
       {{ form.password }}
+      {% if form.password.errors %}
+        <div class="error">{{ form.password.errors }}</div>
+      {% endif %}
     </div>
 
     <button type="submit" class="primary">Entrar</button>
